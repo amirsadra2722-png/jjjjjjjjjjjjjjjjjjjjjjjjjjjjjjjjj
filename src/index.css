@@ -1,0 +1,188 @@
+@import "tailwindcss";
+
+@layer base {
+  html,
+  body {
+    font-family: "Vazirmatn", "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+    margin: 0;
+    padding: 0;
+  }
+
+  button,
+  [role="button"] {
+    cursor: pointer;
+  }
+
+  button:disabled {
+    cursor: not-allowed;
+  }
+}
+
+.font-mono-code {
+  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@keyframes floatReaction {
+  0% {
+    opacity: 0;
+    transform: translateY(16px) translateX(0px) scale(0.65) rotate(-6deg);
+  }
+  15% {
+    opacity: 1;
+    transform: translateY(-28px) translateX(10px) scale(1.18) rotate(5deg);
+  }
+  50% {
+    opacity: 0.96;
+    transform: translateY(-145px) translateX(-14px) scale(1.04) rotate(-4deg);
+  }
+  82% {
+    opacity: 0.9;
+    transform: translateY(-255px) translateX(12px) scale(0.98) rotate(3deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-340px) translateX(-4px) scale(0.82) rotate(0deg);
+  }
+}
+
+.animate-float-reaction {
+  animation: floatReaction 2.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes speakingWave {
+  0%, 100% {
+    transform: scaleY(0.35);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+@keyframes auroraFlow {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.meet-aurora-bg {
+  background: linear-gradient(125deg, #0f172a, #1e3a8a, #0d9488, #312e81, #0f172a);
+  background-size: 300% 300%;
+  animation: auroraFlow 9s ease infinite;
+}
+
+@keyframes sparkleTwinkle {
+  0%, 100% {
+    opacity: 0.15;
+    transform: scale(0.55) rotate(0deg);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.25) rotate(45deg);
+  }
+}
+
+.meet-sparkle-dot {
+  animation: sparkleTwinkle 2.2s ease-in-out infinite;
+}
+
+@keyframes confettiFall {
+  0% {
+    opacity: 0;
+    transform: translateY(-10px) rotate(0deg);
+  }
+  15% {
+    opacity: 0.95;
+  }
+  85% {
+    opacity: 0.9;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(360px) rotate(420deg);
+  }
+}
+
+.meet-confetti-piece {
+  animation: confettiFall 3.8s linear infinite;
+}
+
+@keyframes snowFall {
+  0% {
+    opacity: 0;
+    transform: translateY(-10px) translateX(0px);
+  }
+  20% {
+    opacity: 0.9;
+  }
+  50% {
+    transform: translateY(170px) translateX(14px);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(360px) translateX(-10px);
+  }
+}
+
+.meet-snow-flake {
+  animation: snowFall 4.2s ease-in-out infinite;
+}
+
+@keyframes heartRise {
+  0% {
+    opacity: 0;
+    transform: translateY(0px) scale(0.7);
+  }
+  20% {
+    opacity: 0.95;
+    transform: translateY(-45px) scale(1.1);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-280px) scale(0.85);
+  }
+}
+
+.meet-heart-rise {
+  animation: heartRise 3.4s ease-out infinite;
+}
+
+.meet-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.meet-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.meet-scroll::-webkit-scrollbar-thumb {
+  background: rgba(154, 160, 166, 0.35);
+  border-radius: 9999px;
+}
+
+.meet-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(154, 160, 166, 0.55);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-float-reaction {
+    animation-duration: 0.2s;
+  }
+  .meet-aurora-bg,
+  .meet-sparkle-dot,
+  .meet-confetti-piece,
+  .meet-snow-flake,
+  .meet-heart-rise {
+    animation: none;
+  }
+}
