@@ -1,0 +1,33 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "vite",
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist",
+  "regions": [
+    "fra1"
+  ],
+  "functions": {
+    "api/ws.ts": {
+      "maxDuration": 300
+    },
+    "api/rooms.ts": {
+      "maxDuration": 30
+    },
+    "api/rooms/[roomId].ts": {
+      "maxDuration": 30
+    },
+    "api/ice.ts": {
+      "maxDuration": 10
+    },
+    "api/healthz.ts": {
+      "maxDuration": 10
+    }
+  },
+  "rewrites": [
+    {
+      "source": "/(.*)",
+      "destination": "/index.html"
+    }
+  ],
+  "installCommand": "npm install"
+}
